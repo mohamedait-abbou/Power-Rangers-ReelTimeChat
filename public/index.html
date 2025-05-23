@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat en Temps Réel</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Page de connexion -->
+        <div id="login-page" class="active">
+            <div class="auth-container">
+                <h2>Chat en Temps Réel</h2>
+                <form id="login-form">
+                    <div class="form-control">
+                        <label for="username">Nom d'utilisateur</label>
+                        <input
+                            type="text"
+                            id="username"
+                            placeholder="Entrez votre nom d'utilisateur..."
+                            required
+                            minlength="3"
+                            maxlength="20"
+                        />
+                    </div>
+                    <div class="form-control">
+                        <label for="password">Mot de passe</label>
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Entrez votre mot de passe..."
+                            required
+                            minlength="6"
+                        />
+                    </div>
+                    <button type="submit" class="btn">Rejoindre le chat</button>
+                </form>
+                <div id="login-error" class="error-message"></div>
+                <p class="switch-form-text">Pas encore de compte ? <a href="#" id="show-signup">Inscrivez-vous ici</a></p>
+            </div>
+        </div>
+
+        <!-- Page de connexion -->
+        <div id="signup-page" class="auth-container">
+            <h2>S'inscrire</h2>
+            <form id="signup-form">
+                <div class="form-control">
+                    <label for="signup-username">Nom d'utilisateur</label>
+                    <input
+                        type="text"
+                        id="signup-username"
+                        placeholder="Choisissez un nom d'utilisateur..."
+                        required
+                        minlength="3"
+                        maxlength="20"
+                    />
+                </div>
+                <div class="form-control">
+                    <label for="signup-password">Mot de passe</label>
+                    <input
+                        type="password"
+                        id="signup-password"
+                        placeholder="Choisissez un mot de passe..."
+                        required
+                        minlength="6"
+                    />
+                </div>
+                <button type="submit" class="btn">S'inscrire et rejoindre</button>
+            </form>
+            <div id="signup-error" class="error-message"></div>
+            <p class="switch-form-text">Déjà un compte ? <a href="#" id="show-login">Connectez-vous ici</a></p>
+        </div>
+
+        <!-- Page principale du chat -->
+        <div id="chat-page">
+            <div class="chat-container">
+                <header class="chat-header">
+                    <div class="header-left">
+                        <h1><i class="fas fa-comments"></i> Chat en Temps Réel</h1>
+                    </div>
+                    <div class="header-right">
+                        <div class="user-profile">
+                            <img id="user-avatar" src="/placeholder.svg" alt="Avatar" class="avatar">
+                            <span id="user-name"></span>
+                        </div>
+                        <button id="theme-toggle" class="theme-btn">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                        <button id="notification-toggle" class="notification-btn">
+                            <i class="fas fa-bell"></i>
+                        </button>
+                        <button id="logout-btn" class="btn">Déconnexion</button>
+                    </div>
+                </header>
+                <main class="chat-main">
+                    <div class="chat-sidebar">
+                        <div class="sidebar-section">
+                            <div class="sidebar-header">
+                                <h3><i class="fas fa-users"></i> Utilisateurs en ligne</h3>
+                            </div>
+                            <ul id="users" class="user-list"></ul>
+                        </div>
+                        <div class="sidebar-section">
+                            <div class="sidebar-header">
+                                <h3><i class="fas fa-comments"></i> Salons</h3>
+                                <button id="create-room-btn" class="small-btn">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                            <ul id="rooms" class="room-list"></ul>
+                        </div>
+                    </div>
+                    <div class="chat-content">
+                        <div class="chat-room-header">
+                            <h2 id="current-room">Général</h2>
+                            <span id="room-description" class="room-description">Salon de discussion général</span>
+                        </div>
+                        <div class="chat-messages" id="chat-messages"></div>
+                        <div id="typing-indicator" class="typing-indicator"></div>
+                        <div class="chat-form-container">
+                            <form id="chat-form">
+                                <button type="button" id="emoji-button" class="emoji-button">😊</button>
+                                <input
+                                    id="msg"
+                                    type="text"
+                                    placeholder="Entrez votre message..."
+                                    required
+                                    autocomplete="off"
+                                />
+                                <button class="btn"><i class="fas fa-paper-plane"></i> Envoyer</button>
+                            </form>
+                            <div id="emoji-picker-container" class="emoji-picker-container">
+                                <div id="emoji-list" class="emoji-list">
+                                    😀 😃 😄 😁 😆 😅 😂 🤣 😊 😇 
+                                    🙂 🙃 😉 😌 😍 🥰 😘 😗 😙 😚 
+                                    😋 😛 😝 😜 🤪 🤨 🧐 🤓 😎 🤩 
+                                    🥳 😏 😒 😞 😔 😟 😕 🙁 ☹️ 😣 
+                                    😖 😫 😩 🥺 😢 😭 😤 😠 😡 🤬 
+                                    🤯 😳 🥵 🥶 😱 😨 😰 😥 😓 🤗 
+                                    🤔 🤭 🤫 🤥 😶 😐 😑 😬 🙄 😯 
+                                    😦 😧 😮 😲 🥱 😴 🤤 😪 😵 🤐 
+                                    🥴 🤢 🤮 🤧 😷 🤒 🤕 🤑 🤠 👍 
+                                    👎 👏 🙌 👐 🤲 🤝 🙏 ✌️ 🤞 🤟
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+
+        <!-- Modal pour éditer un message -->
+        <div id="edit-message-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Éditer le message</h2>
+                    <span class="close">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <form id="edit-message-form">
+                        <div class="form-control">
+                            <textarea
+                                id="edit-message-text"
+                                placeholder="Entrez votre message..."
+                                required
+                            ></textarea>
+                        </div>
+                        <button type="submit" class="btn">Enregistrer</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal pour créer un salon -->
+        <div id="create-room-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Créer un nouveau salon</h2>
+                    <span class="close">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <form id="create-room-form">
+                        <div class="form-control">
+                            <label for="room-name">Nom du salon</label>
+                            <input
+                                type="text"
+                                id="room-name"
+                                placeholder="Entrez le nom du salon..."
+                                required
+                                minlength="2"
+                                maxlength="30"
+                            />
+                        </div>
+                        <div class="form-control">
+                            <label for="room-description">Description</label>
+                            <textarea
+                                id="room-description-input"
+                                placeholder="Entrez la description du salon..."
+                                required
+                                maxlength="200"
+                            ></textarea>
+                        </div>
+                        <div class="form-control checkbox">
+                            <input type="checkbox" id="room-private" />
+                            <label for="room-private">Salon privé</label>
+                        </div>
+                        <button type="submit" class="btn">Créer le salon</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="script.js"></script>
+    <audio id="notification-sound" src="https://assets.mixkit.co/sfx/preview/mixkit-positive-notification-951.mp3" preload="auto"></audio>
+</body>
+</html>
