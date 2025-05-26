@@ -25,7 +25,6 @@ const userSchema = new mongoose.Schema({
   avatar: {
     type: String,
     default: function () {
-      // Générer une couleur aléatoire pour l'avatar
       const colors = ["FF5733", "33FF57", "3357FF", "F033FF", "FF33A8", "33FFF6", "FFD133"]
       const randomColor = colors[Math.floor(Math.random() * colors.length)]
       return `https://ui-avatars.com/api/?name=${this.username.charAt(0)}&background=${randomColor}&color=fff`

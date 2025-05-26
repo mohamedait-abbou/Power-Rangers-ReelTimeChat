@@ -32,11 +32,65 @@ Créer une application de chat en temps réel permettant à plusieurs utilisateu
 ### Étapes d'installation
 1. Cloner le dépôt
 2. Installer les dépendances : `npm install`
-3. Créer la base de données MySQL en exécutant le script `database.sql`. Ce script créera la base de données `chat_app` et les tables nécessaires, y compris une colonne pour les mots de passe hachés dans la table `users`.
-4. Configurer la connexion à la base de données dans `server.js` (assurez-vous que l'utilisateur et le nom de la base de données correspondent à votre configuration MySQL).
-5. Définir la variable d'environnement `DB_PASSWORD` avec le mot de passe de votre utilisateur MySQL (par exemple, `export DB_PASSWORD='votre_mot_de_passe_mysql'` dans votre terminal avant de démarrer l'application).
-6. Démarrer l'application : `npm start`
-7. Accéder à l'application via http://localhost:3000
+3. Créer la base de données MySQL en exécutant le script `database.sql`
+4. Configurer la connexion à la base de données dans `server.js`
+5. Démarrer l'application : `node server.js`
+6. Accéder à l'application via http://localhost:3000
+
+## Structure du projet
+
+```
+├── public/                 # Dossier contenant les fichiers statiques
+│   ├── index.html         # Page principale de l'application
+│   ├── script.js          # Code JavaScript côté client
+│   └── style.css          # Styles CSS de l'application
+│
+├── routes/                # Dossier contenant les routes de l'API
+│   └── api.js            # Définition des endpoints de l'API
+│
+├── middleware/            # Dossier contenant les middlewares
+│   └── auth.js           # Middleware d'authentification
+│
+├── models/               # Dossier contenant les modèles de données
+│   └── user.js          # Modèle utilisateur
+│
+├── notifications/        # Dossier contenant les fichiers de notification
+│   └── public/          # Fichiers statiques pour les notifications
+│
+├── server.js            # Point d'entrée de l'application
+├── database.sql         # Script de création de la base de données
+└── package.json         # Configuration du projet et dépendances
+```
+
+### Description des dossiers
+
+- **public/**: Contient tous les fichiers statiques de l'application web (HTML, CSS, JavaScript). Ces fichiers sont servis directement au navigateur.
+  - `index.html`: La page principale de l'application
+  - `script.js`: Contient toute la logique côté client, y compris la gestion des WebSockets
+  - `style.css`: Styles CSS pour l'interface utilisateur
+
+- **routes/**: Contient les définitions des routes de l'API REST.
+  - Gère les endpoints pour l'authentification, la gestion des messages, etc.
+
+- **middleware/**: Contient les middlewares Express qui interceptent et traitent les requêtes.
+  - Inclut l'authentification, la validation des données, etc.
+
+- **models/**: Contient les modèles de données qui définissent la structure des données.
+  - Définit les schémas et les méthodes pour interagir avec la base de données
+
+- **notifications/**: Contient les fichiers liés aux notifications.
+  - Gère les sons de notification et les alertes visuelles
+
+- **server.js**: Le point d'entrée de l'application.
+  - Configure le serveur Express
+  - Initialise la connexion à la base de données
+  - Configure Socket.IO pour la communication en temps réel
+  - Définit les routes principales
+
+- **database.sql**: Script SQL pour initialiser la base de données.
+  - Crée les tables nécessaires
+  - Définit les relations entre les tables
+  - Insère les données initiales
 
 ## Utilisation
 1. Sur la page de connexion, inscrivez-vous avec un nom d'utilisateur et un mot de passe si vous n'avez pas de compte, ou connectez-vous avec vos identifiants existants.
@@ -46,4 +100,5 @@ Créer une application de chat en temps réel permettant à plusieurs utilisateu
 5. Activez/désactivez les notifications sonores.
 6. Basculez entre le thème clair et sombre.
 
-## Structure du projet
+
+ 

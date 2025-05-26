@@ -2,7 +2,7 @@ const jwt = require("jsonwebtoken")
 const User = require("../models/User")
 
 // Clé secrète pour JWT
-const JWT_SECRET = process.env.JWT_SECRET || "votre_clé_secrète_jwt"
+const JWT_SECRET = process.env.JWT_SECRET || "your_jwt_secret_key"
 
 // Middleware pour vérifier le token JWT
 exports.authenticateToken = async (req, res, next) => {
@@ -10,21 +10,21 @@ exports.authenticateToken = async (req, res, next) => {
     const token = req.cookies.token
 
     if (!token) {
-      return res.status(401).json({ message: "Non autorisé - Token manquant" })
+      return res.status(401).json({ message: "Unauthorized - Missing token" })
     }
 
     const decoded = jwt.verify(token, JWT_SECRET)
     const user = await User.findById(decoded.userId).select("-password")
 
     if (!user) {
-      return res.status(401).json({ message: "Non autorisé - Utilisateur non trouvé" })
+      return res.status(401).json({ message: "Unauthorized - User not found" })
     }
 
     req.user = user
     next()
   } catch (error) {
-    console.error("Erreur d'authentification:", error)
-    return res.status(401).json({ message: "Non autorisé - Token invalide" })
+    console.error("Authentication error:", error)
+    return res.status(401).json({ message: "Unauthorized - Invalid token" })
   }
 }
 
