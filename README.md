@@ -42,7 +42,9 @@ Créer une application de chat en temps réel permettant à plusieurs utilisateu
 2. Installer les dépendances : `npm install`
 3. Créer la base de données MySQL en exécutant le script `database.sql`
 4. Configurer la connexion à la base de données dans `server.js`
-5. Démarrer l'application : `node server.js`
+5. Démarrer le serveur : `node server.js`
+   - Le serveur démarrera sur le port 3000
+   - Vous verrez un message "Server running on port 3000" dans la console
 6. Accéder à l'application via http://localhost:3000
 
 ## Structure du projet
@@ -119,12 +121,13 @@ Créer une application de chat en temps réel permettant à plusieurs utilisateu
   - Insère les données initiales (salon général)
 
 ## Utilisation
-1. Sur la page de connexion, inscrivez-vous avec un nom d'utilisateur et un mot de passe si vous n'avez pas de compte, ou connectez-vous avec vos identifiants existants.
-2. Une fois connecté, naviguez entre les différents salons de discussion.
-3. Créez de nouveaux salons (si la fonctionnalité est activée).
-4. Envoyez, éditez et supprimez vos messages.
-5. Activez/désactivez les notifications sonores.
-6. Basculez entre le thème clair et sombre.
+1. Assurez-vous que le serveur est en cours d'exécution (`node server.js`)
+2. Sur la page de connexion, inscrivez-vous avec un nom d'utilisateur et un mot de passe si vous n'avez pas de compte, ou connectez-vous avec vos identifiants existants.
+3. Une fois connecté, naviguez entre les différents salons de discussion.
+4. Créez de nouveaux salons (si la fonctionnalité est activée).
+5. Envoyez, éditez et supprimez vos messages.
+6. Activez/désactivez les notifications sonores.
+7. Basculez entre le thème clair et sombre.
 
 
  
