@@ -1,133 +1,96 @@
-# Chat en Temps Réel
+# ReelTimeChat
 
-## Objectif
-Créer une application de chat en temps réel permettant à plusieurs utilisateurs de discuter simultanément.
+A small real-time chat application built with Node.js, Socket.IO, Express, and
+MySQL. Users create an account, join rooms, and see messages, typing indicators,
+and online users without refreshing the page.
 
-## Fonctionnalités
-- Communication en temps réel via WebSockets (Socket.io)
-- Authentification simple par nom d'utilisateur
-- Historique des messages dans la session du chat
-- Notifications sonores pour les nouveaux messages
-- Liste des utilisateurs actuellement en ligne
-- Interface personnalisée avec avatars colorés générés automatiquement
-- Édition et suppression de messages
-- Création et gestion de salons de discussion
-- Indicateur de frappe
-- Thème clair/sombre
-- Support pour les emojis
-- Interface responsive (mobile et desktop)
+![Chat interface](screenshots/chat.png)
 
-## Captures d'écran
+## Features
 
-### Interface de connexion
-![Interface de connexion](screenshots/login.png)
+- Username/password signup and login
+- Password hashing with bcrypt
+- Rooms: general room, custom rooms, and private-room flag
+- Real-time messages, editing, and soft deletion
+- Typing indicators
+- Online-user list and join/leave events
+- Light and dark theme
+- Message history stored in MySQL
+- Responsive interface
 
-### Interface du chat
-![Interface du chat](screenshots/chat.png)
+## Stack
 
-## Technologies utilisées
-- WebSocket (Socket.io) pour la communication en temps réel
-- Node.js et Express pour le serveur
-- MySQL pour le stockage des données
-- HTML5, CSS3 et JavaScript pour l'interface utilisateur
+- Node.js 18+
+- Express
+- Socket.IO
+- MySQL 8
+- Vanilla JavaScript, HTML, CSS
 
-## Installation
+## Run locally
 
-### Prérequis
-- Node.js (v14+)
-- MySQL Server
+Prerequisites: Node.js and MySQL.
 
-### Étapes d'installation
-1. Cloner le dépôt
-2. Installer les dépendances : `npm install`
-3. Créer la base de données MySQL en exécutant le script `database.sql`
-4. Configurer la connexion à la base de données dans `server.js`
-5. Démarrer le serveur : `node server.js`
-   - Le serveur démarrera sur le port 3000
-   - Vous verrez un message "Server running on port 3000" dans la console
-6. Accéder à l'application via http://localhost:3000
+1. Create the database:
 
-## Structure du projet
-
-```
-├── public/                 # Dossier contenant les fichiers statiques
-│   ├── index.html         # Page principale de l'application
-│   ├── script.js          # Code JavaScript côté client
-│   └── style.css          # Styles CSS de l'application
-│
-├── routes/                # Dossier contenant les routes de l'API
-│   └── auth.js           # Routes d'authentification (login, signup, logout)
-│
-├── middleware/            # Dossier contenant les middlewares
-│   └── auth.js           # Middleware d'authentification et validation
-│
-├── models/               # Dossier contenant les modèles de données
-│   ├── User.js          # Modèle utilisateur avec méthodes CRUD
-│   └── Message.js       # Modèle message avec méthodes CRUD
-│
-├── screenshots/         # Dossier contenant les captures d'écran
-│   ├── login.png       # Capture d'écran de l'interface de connexion
-│   └── chat.png        # Capture d'écran de l'interface du chat
-│
-├── server.js            # Point d'entrée de l'application
-├── database.sql         # Script de création de la base de données
-└── package.json         # Configuration du projet et dépendances
+```bash
+mysql -u root -p < database.sql
 ```
 
-### Description des dossiers et fichiers
+2. Copy the environment file and set your MySQL password:
 
-- **public/**: Contient tous les fichiers statiques de l'application web.
-  - `index.html`: La page principale de l'application avec les formulaires de connexion et l'interface du chat
-  - `script.js`: Contient toute la logique côté client, y compris la gestion des WebSockets, les événements utilisateur, et la manipulation du DOM
-  - `style.css`: Styles CSS pour l'interface utilisateur, incluant les thèmes clair/sombre et le design responsive
+```bash
+cp .env.example .env
+```
 
-- **routes/**: Contient les définitions des routes de l'API REST.
-  - `auth.js`: Gère les routes d'authentification :
-    - POST /api/login : Connexion utilisateur
-    - POST /api/signup : Inscription nouvel utilisateur
-    - POST /api/logout : Déconnexion utilisateur
+```env
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=your_password
+DB_NAME=chat_app
+PORT=3000
+```
 
-- **middleware/**: Contient les middlewares Express.
-  - `auth.js`: Middleware d'authentification qui :
-    - Vérifie les tokens JWT
-    - Valide les données de requête
-    - Gère les erreurs d'authentification
+3. Install dependencies and start:
 
-- **models/**: Contient les modèles de données.
-  - `User.js`: Modèle utilisateur avec :
-    - Schéma de données utilisateur
-    - Méthodes de création/modification/suppression
-    - Gestion des avatars et statuts en ligne
-  - `Message.js`: Modèle message avec :
-    - Schéma de données message
-    - Méthodes CRUD pour les messages
-    - Gestion de l'historique des messages
+```bash
+npm install
+npm start
+```
 
-- **screenshots/**: Contient les captures d'écran de l'application.
-  - `login.png`: Capture d'écran de l'interface de connexion
-  - `chat.png`: Capture d'écran de l'interface du chat
+Open <http://localhost:3000>. For development with nodemon:
 
-- **server.js**: Le point d'entrée de l'application qui :
-  - Configure le serveur Express
-  - Initialise la connexion à la base de données MySQL
-  - Configure Socket.IO pour la communication en temps réel
-  - Définit les routes principales
-  - Gère les événements WebSocket (messages, connexions, etc.)
+```bash
+npm run dev
+```
 
-- **database.sql**: Script SQL pour initialiser la base de données qui :
-  - Crée les tables users, messages, et rooms
-  - Définit les relations entre les tables
-  - Configure les contraintes et index
-  - Insère les données initiales (salon général)
+## Database
 
-## Utilisation
-1. Assurez-vous que le serveur est en cours d'exécution (`node server.js`)
-2. Sur la page de connexion, inscrivez-vous avec un nom d'utilisateur et un mot de passe si vous n'avez pas de compte, ou connectez-vous avec vos identifiants existants.
-3. Une fois connecté, naviguez entre les différents salons de discussion.
-4. Créez de nouveaux salons (si la fonctionnalité est activée).
-5. Envoyez, éditez et supprimez vos messages.
-6. Activez/désactivez les notifications sonores.
-7. Basculez entre le thème clair et sombre.
+`database.sql` creates the `chat_app` database, the `users`, `rooms`, and
+`messages` tables, and a `general` room. The server creates the general room again
+only if it is missing.
 
+## What this project is not
 
- 
+This was a student project, not a production chat service. In particular:
+
+- The Socket.IO handshake trusts the user ID supplied by the client. A real deployment needs a server-issued session or token.
+- There is no automated test suite.
+- There is no rate limiting or message-size limit beyond the text check.
+- Private rooms are a database flag; there is no invitation model.
+- There is no deployed demo.
+
+The repository is kept as a record of the first full-stack/socket project. I would
+rebuild the auth and room-access layers before using it for anything real.
+
+## Project layout
+
+```text
+server.js          Express + Socket.IO server
+public/            HTML, CSS, and browser JavaScript
+database.sql       schema and seed room
+screenshots/       interface screenshots
+```
+
+## Licence
+
+MIT. See [`LICENSE`](LICENSE).
