@@ -1,3 +1,5 @@
+require("dotenv").config()
+
 const express = require("express")
 const http = require("http")
 const socketIO = require("socket.io")
@@ -14,10 +16,10 @@ const io = socketIO(server)
 
 // Configuration de la base de données MySQL
 const dbConfig = {
-  host: "localhost",
-  user: "root",
-  password: "your_new_password",
-  database: "chat_app",
+  host: process.env.DB_HOST || "localhost",
+  user: process.env.DB_USER || "root",
+  password: process.env.DB_PASSWORD || "",
+  database: process.env.DB_NAME || "chat_app",
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
@@ -71,7 +73,10 @@ app.post("/api/login", async (req, res) => {
       return res.status(400).json({ message: "Username and password required" })
     }
 
-    const [users] = await pool.query("SELECT * FROM users WHERE username = ?", [username])
+    const [users] = await pool.query(
+      "SELECT id, username, password, avatar, is_online, last_seen, created_at FROM users WHERE username = ?",
+      [username]
+    )
 
     if (users.length === 0) {
       return res.status(401).json({ message: "Invalid username or password" })
@@ -87,7 +92,8 @@ app.post("/api/login", async (req, res) => {
 
     await pool.query("UPDATE users SET is_online = TRUE, last_seen = NOW() WHERE id = ?", [user.id])
 
-    res.status(200).json({ user })
+    const { password: _password, ...safeUser } = user
+    res.status(200).json({ user: safeUser })
   } catch (error) {
     console.error("Login error:", error)
     res.status(500).json({ message: "Login error" })
@@ -120,7 +126,10 @@ app.post("/api/signup", async (req, res) => {
     )
     const userId = result.insertId
 
-    const [newUserRows] = await pool.query("SELECT * FROM users WHERE id = ?", [userId])
+    const [newUserRows] = await pool.query(
+      "SELECT id, username, avatar, is_online, last_seen, created_at FROM users WHERE id = ?",
+      [userId]
+    )
     const user = newUserRows[0]
 
     res.status(201).json({ user })
@@ -172,7 +181,9 @@ io.on("connection", async (socket) => {
       socket.join("general")
       socket.currentRoom = "general"
 
-      const [onlineUsers] = await pool.query("SELECT * FROM users WHERE is_online = TRUE")
+      const [onlineUsers] = await pool.query(
+        "SELECT id, username, avatar, is_online, last_seen FROM users WHERE is_online = TRUE"
+      )
       io.emit("userList", onlineUsers)
 
       const [rooms] = await pool.query("SELECT * FROM rooms")
@@ -478,7 +489,9 @@ io.on("connection", async (socket) => {
 
       connectedUsers.delete(socket.userId.toString())
 
-      const [onlineUsers] = await pool.query("SELECT * FROM users WHERE is_online = TRUE")
+      const [onlineUsers] = await pool.query(
+        "SELECT id, username, avatar, is_online, last_seen FROM users WHERE is_online = TRUE"
+      )
       io.emit("userList", onlineUsers)
 
       io.emit("userLeft", {
